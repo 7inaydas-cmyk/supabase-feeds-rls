@@ -1,0 +1,11 @@
+{
+  "generated": "2026-12-02",
+  "items": [
+    { "sku": "A-100", "name": "Trail backpack 30L", "price": 89.90, "currency": "USD", "ean": "5012345678900", "link": "https://acme.example/p/100" },
+    { "sku": "A-101", "name": "Insulated bottle 750ml", "price": "21.00", "currency": "USD", "ean": "5012345678917", "link": "https://acme.example/p/101" },
+    { "sku": "A-102", "name": "Headlamp 400 lumen", "price": 34.50, "currency": "USD", "ean": null, "link": "https://acme.example/p/102" },
+    { "sku": "A-103", "name": "Trekking poles (pair)", "price": 54.00, "currency": "USD", "ean": "5012345678931", "link": "https://acme.example/p/103" },
+    { "sku": "A-105", "name": "Wool socks", "price": 15.00, "currency": "USD", "ean": null, "link": "https://acme.example/p/105" },
+    { "sku": "A-108", "name": "Sleeping pad", "price": 64.00, "currency": "USD", "ean": "5012345678955", "link": "https://acme.example/p/108" }
+  ]
+}
