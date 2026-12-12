@@ -1,0 +1,19 @@
+{
+  "name": "supabase-feeds-rls",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "supabase start",
+    "reset": "supabase db reset",
+    "test": "supabase test db",
+    "import": "tsx scripts/import-feed.ts"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@types/node": "^26.6.12",
+    "supabase": "^3.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
