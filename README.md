@@ -10,7 +10,7 @@ You need Docker and Node 22.
 npm install
 npx supabase start          # first run pulls several images
 npx supabase db reset       # applies migrations and supabase/seed.sql
-npx supabase test db        # pgTAP tests: guards, RLS, import behaviour, markets
+npx supabase test db        # pgTAP tests: guards, RLS, import behaviour, markets (also run on every push)
 ```
 
 Import the sample feeds. The script reads the API URL and the secret key from the environment, so nothing secret is stored in the repo:
@@ -81,4 +81,3 @@ The first version passed all 62 of its tests and still had the faults below. The
 - Partial (delta) feeds are modelled with an `is_full` flag but not tested.
 - No matching of one product across partners by GTIN, no currency conversion and no image data.
 - Held runs need a manual decision. There is no notification or UI.
-- The CI workflow in `.github/workflows/test.yml` has not been run.
