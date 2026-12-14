@@ -1,11 +1,11 @@
 /**
  * Load a JSON or CSV partner feed into staging, then ask Postgres to process it.
  *
- *   npx tsx scripts/import-feed.ts <file> --partner <slug> [--feed main] [--force]
+ *   npx tsx scripts/import-feed.ts <file> --partner <slug> --feed <name> [--force]
  *   npx tsx scripts/import-feed.ts --stale
  *
- * Needs the local API URL and the service role key in the environment (see README).
- * The key is never written to disk by this script.
+ * Needs the API URL and the secret key in the environment (see README).
+ * The secret key bypasses RLS, so it belongs on a server only. This script never writes it to disk.
  */
 import { readFileSync } from 'node:fs'
 import { extname } from 'node:path'
@@ -21,6 +21,9 @@ function env(...names: string[]): string {
 }
 
 export function parseCsv(text: string): Row[] {
+  // Feeds that write prices as 12,99 usually separate columns with a semicolon.
+  const header1 = text.split(/\r?\n/, 1)[0] ?? ''
+  const sep = header1.split(';').length > header1.split(',').length ? ';' : ','
   const rows: string[][] = []
   let row: string[] = []
   let cell = ''
@@ -32,7 +35,7 @@ export function parseCsv(text: string): Row[] {
       else if (c === '"') quoted = false
       else cell += c
     } else if (c === '"') quoted = true
-    else if (c === ',') { row.push(cell); cell = '' }
+    else if (c === sep) { row.push(cell); cell = '' }
     else if (c === '\n' || c === '\r') {
       if (c === '\r' && text[i + 1] === '\n') i++
       row.push(cell); cell = ''
@@ -63,7 +66,8 @@ function arg(name: string): string | undefined {
 
 async function main() {
   const url = env('SUPABASE_URL', 'API_URL')
-  const key = env('SUPABASE_SERVICE_ROLE_KEY', 'SERVICE_ROLE_KEY', 'SECRET_KEY')
+  // The sb_secret_ key first. The legacy service_role names are a fallback for older projects.
+  const key = env('SUPABASE_SECRET_KEY', 'SECRET_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SERVICE_ROLE_KEY')
   const sb = createClient(url, key, { auth: { persistSession: false } })
 
   if (process.argv.includes('--stale')) {
@@ -76,7 +80,7 @@ async function main() {
   const file = process.argv[2]
   const partner = arg('partner')
   if (!file || file.startsWith('--') || !partner) {
-    console.error('Usage: import-feed.ts <file.json|file.csv> --partner <slug> [--feed main] [--force]')
+    console.error('Usage: import-feed.ts <file.json|file.csv> --partner <slug> --feed <name> [--force]')
     process.exit(2)
   }
 

@@ -1,0 +1,10 @@
+{
+  "generated": "2026-12-01",
+  "items": [
+    { "sku": "A-100", "name": "Trail backpack 30L", "price": 99.00, "currency": "CHF", "ean": "5012345678900", "link": "https://acme.example/ch/p/100" },
+    { "sku": "A-101", "name": "Insulated bottle 750ml", "price": "27.50", "currency": "CHF", "ean": "5012345678917", "link": "https://acme.example/ch/p/101" },
+    { "sku": "A-102", "name": "Headlamp 400 lumen", "price": 39.00, "currency": "CHF", "ean": null, "link": "https://acme.example/ch/p/102" },
+    { "sku": "A-103", "name": "Trekking poles (pair)", "price": 62.00, "currency": "CHF", "ean": "5012345678931", "link": "https://acme.example/ch/p/103" },
+    { "sku": "A-104", "name": "Camp stove", "price": 48.00, "currency": "CHF", "ean": "5012345678948", "link": "https://acme.example/ch/p/104" }
+  ]
+}
